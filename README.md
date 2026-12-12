@@ -124,15 +124,15 @@ Optional settings (environment variables): `APP_PASSWORD` (shared password), `AN
 - **Inside the product:** the Gemini model only reads invoices. It never decides approval. Text printed inside an invoice is treated as data, not instructions (`src/main/resources/claude/system.txt`), and the verdict code has no input the model could use to mark something safe (tested with the prompt-injection sample).
 - **Privacy:** with a free Gemini key, Google may use submitted content to improve its products, so only fictional invoices go through it. Real council invoices would need a paid or approved service (see question 3).
 
-## What I'd do next with more time
+## Live Deployment (Render)
 
-1. Get real answers to the council's questions and replace my assumptions.
-2. Check "already paid" at the source by connecting to the payment system.
-3. Add an amount limit and a second-approver rule.
-4. Handle multi-page and multi-invoice PDFs.
-5. Highlight on the original document where each value came from.
-6. Roles, an escalation queue for blocked invoices, and a proper audit trail.
-7. Measure accuracy on real anonymised invoices and tune the thresholds.
-8. Real authentication, and hosting inside the council's region.
+The application is deployed and publicly accessible at:
+
+- **Live URL:** `https://smartdocs-the-invoice-that-almost-got.onrender.com`
+- **Source Repository:** `https://github.com/NitinMalusare/SmartDocs-The-Invoice-That-Almost-Got-Paid`
+- **Runtime & Stack:** Java 17 (Maven build in multi-stage Docker container), Spring Boot, configured via `ExtractorConfig` (`mock`, Gemini extractor, and smart extractor fallback with key sanitization)
+
+### How It Was Deployed
+
 
 ## Demo: see the video link in my submission form
