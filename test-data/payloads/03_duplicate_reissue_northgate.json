@@ -1,0 +1,50 @@
+{
+  "data": {
+    "is_invoice": true,
+    "vendor_name": "Northgate Office Supplies Limited",
+    "invoice_number": "INV-123",
+    "purchase_order_number": "PO-7781",
+    "invoice_date": "2026-03-14",
+    "invoice_date_printed": "14 March 2026",
+    "due_date": "2026-04-13",
+    "due_date_printed": "13 April 2026",
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "A4 paper (box of 5)",
+        "quantity": 10,
+        "unit_price": 24.5,
+        "amount": 245.0
+      },
+      {
+        "description": "Toner cartridge",
+        "quantity": 4,
+        "unit_price": 61.25,
+        "amount": 245.0
+      },
+      {
+        "description": "Stapler, heavy duty",
+        "quantity": 2,
+        "unit_price": 18.9,
+        "amount": 37.8
+      }
+    ],
+    "subtotal": 527.8,
+    "tax_total": 105.56,
+    "total": 633.36,
+    "bank_details": "IBAN GB29 NWBK 6016 1331 9268 19",
+    "confidence": {
+      "vendor_name": "high",
+      "invoice_number": "high",
+      "invoice_date": "high",
+      "due_date": "high",
+      "currency": "high",
+      "subtotal": "high",
+      "tax_total": "high",
+      "total": "high",
+      "bank_details": "high"
+    },
+    "warnings": []
+  },
+  "file_hash": null
+}

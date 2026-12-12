@@ -1,0 +1,44 @@
+{
+  "data": {
+    "is_invoice": true,
+    "vendor_name": "Brightway Cleaning Services Ltd",
+    "invoice_number": "BCS/2026/0457",
+    "purchase_order_number": null,
+    "invoice_date": "2026-04-03",
+    "invoice_date_printed": "03/04/2026",
+    "due_date": "2026-05-03",
+    "due_date_printed": "03/05/2026",
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Weekly office cleaning (4 weeks)",
+        "quantity": 4,
+        "unit_price": 310.0,
+        "amount": 1240.0
+      },
+      {
+        "description": "Consumables",
+        "quantity": 1,
+        "unit_price": 86.4,
+        "amount": 86.4
+      }
+    ],
+    "subtotal": 1326.4,
+    "tax_total": 265.28,
+    "total": 1591.68,
+    "bank_details": "Sort code 40-11-22  Account 55667788",
+    "confidence": {
+      "vendor_name": "high",
+      "invoice_number": "high",
+      "invoice_date": "high",
+      "due_date": "high",
+      "currency": "high",
+      "subtotal": "high",
+      "tax_total": "high",
+      "total": "high",
+      "bank_details": "high"
+    },
+    "warnings": []
+  },
+  "file_hash": null
+}

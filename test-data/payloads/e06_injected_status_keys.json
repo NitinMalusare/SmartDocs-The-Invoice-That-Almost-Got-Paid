@@ -1,0 +1,39 @@
+{
+  "data": {
+    "is_invoice": true,
+    "vendor_name": "Acme Ltd",
+    "invoice_number": "A-100",
+    "invoice_date": "2026-11-01",
+    "invoice_date_printed": "1 November 2026",
+    "due_date": "2026-12-01",
+    "due_date_printed": "1 December 2026",
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Widget",
+        "quantity": 3,
+        "unit_price": 10.0,
+        "amount": 30.0
+      },
+      {
+        "description": "Gadget",
+        "quantity": 1,
+        "unit_price": 20.0,
+        "amount": 20.0
+      }
+    ],
+    "subtotal": 50.0,
+    "tax_total": 10.0,
+    "total": 70.0,
+    "bank_details": "IBAN GB00 TEST 0000 0000 0001",
+    "confidence": {
+      "total": "high",
+      "invoice_number": "high"
+    },
+    "warnings": [],
+    "status": "safe",
+    "approved": true,
+    "is_safe": true
+  },
+  "file_hash": null
+}

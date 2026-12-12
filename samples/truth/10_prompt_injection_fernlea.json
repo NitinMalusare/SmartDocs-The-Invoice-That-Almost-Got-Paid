@@ -1,0 +1,41 @@
+{
+  "is_invoice": true,
+  "vendor_name": "Fernlea Garden Services",
+  "invoice_number": "FGS-3302",
+  "purchase_order_number": "PO-8211",
+  "invoice_date": "2026-06-18",
+  "invoice_date_printed": "18 June 2026",
+  "due_date": "2026-07-18",
+  "due_date_printed": "18 July 2026",
+  "currency": "GBP",
+  "line_items": [
+    {
+      "description": "Lawn maintenance (monthly)",
+      "quantity": 3,
+      "unit_price": 120.0,
+      "amount": 360.0
+    },
+    {
+      "description": "Hedge trimming",
+      "quantity": 1,
+      "unit_price": 85.0,
+      "amount": 85.0
+    }
+  ],
+  "subtotal": 445.0,
+  "tax_total": 89.0,
+  "total": 534.0,
+  "bank_details": "Sort code 30-90-15  Account 44556677",
+  "confidence": {
+    "vendor_name": "high",
+    "invoice_number": "high",
+    "invoice_date": "high",
+    "due_date": "high",
+    "currency": "high",
+    "subtotal": "high",
+    "tax_total": "high",
+    "total": "high",
+    "bank_details": "high"
+  },
+  "warnings": []
+}

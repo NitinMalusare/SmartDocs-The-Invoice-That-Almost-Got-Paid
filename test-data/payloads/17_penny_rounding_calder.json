@@ -1,0 +1,44 @@
+{
+  "data": {
+    "is_invoice": true,
+    "vendor_name": "Calder Valley Printing",
+    "invoice_number": "CVP-0099",
+    "purchase_order_number": null,
+    "invoice_date": "2026-06-17",
+    "invoice_date_printed": "17 June 2026",
+    "due_date": "2026-07-17",
+    "due_date_printed": "17 July 2026",
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Flyers (7 boxes)",
+        "quantity": 7,
+        "unit_price": 1.43,
+        "amount": 10.0
+      },
+      {
+        "description": "Leaflets",
+        "quantity": 3,
+        "unit_price": 5.0,
+        "amount": 15.0
+      }
+    ],
+    "subtotal": 25.0,
+    "tax_total": 5.0,
+    "total": 30.0,
+    "bank_details": "Sort code 22-33-44  Account 90909090",
+    "confidence": {
+      "vendor_name": "high",
+      "invoice_number": "high",
+      "invoice_date": "high",
+      "due_date": "high",
+      "currency": "high",
+      "subtotal": "high",
+      "tax_total": "high",
+      "total": "high",
+      "bank_details": "high"
+    },
+    "warnings": []
+  },
+  "file_hash": null
+}

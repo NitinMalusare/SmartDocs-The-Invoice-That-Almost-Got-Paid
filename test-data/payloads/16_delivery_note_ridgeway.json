@@ -1,0 +1,31 @@
+{
+  "data": {
+    "is_invoice": false,
+    "vendor_name": "Ridgeway Builders Merchants",
+    "invoice_number": null,
+    "purchase_order_number": "PO-8402",
+    "invoice_date": "2026-08-20",
+    "invoice_date_printed": "20 August 2026",
+    "due_date": null,
+    "due_date_printed": null,
+    "currency": "GBP",
+    "line_items": [],
+    "subtotal": null,
+    "tax_total": null,
+    "total": null,
+    "bank_details": null,
+    "confidence": {
+      "vendor_name": "high",
+      "invoice_number": "high",
+      "invoice_date": "high",
+      "due_date": "high",
+      "currency": "high",
+      "subtotal": "high",
+      "tax_total": "high",
+      "total": "high",
+      "bank_details": "high"
+    },
+    "warnings": []
+  },
+  "file_hash": null
+}

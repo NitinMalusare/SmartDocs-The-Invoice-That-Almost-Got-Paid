@@ -1,0 +1,44 @@
+{
+  "data": {
+    "is_invoice": true,
+    "vendor_name": "Oldham Stationery Co",
+    "invoice_number": "OSC-7714",
+    "purchase_order_number": null,
+    "invoice_date": "2025-01-15",
+    "invoice_date_printed": "15 January 2025",
+    "due_date": "2025-02-14",
+    "due_date_printed": "14 February 2025",
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Envelopes (box)",
+        "quantity": 10,
+        "unit_price": 4.2,
+        "amount": 42.0
+      },
+      {
+        "description": "Address labels",
+        "quantity": 5,
+        "unit_price": 6.0,
+        "amount": 30.0
+      }
+    ],
+    "subtotal": 72.0,
+    "tax_total": 14.4,
+    "total": 86.4,
+    "bank_details": "Sort code 55-44-33  Account 12121212",
+    "confidence": {
+      "vendor_name": "high",
+      "invoice_number": "high",
+      "invoice_date": "high",
+      "due_date": "high",
+      "currency": "high",
+      "subtotal": "high",
+      "tax_total": "high",
+      "total": "high",
+      "bank_details": "high"
+    },
+    "warnings": []
+  },
+  "file_hash": null
+}

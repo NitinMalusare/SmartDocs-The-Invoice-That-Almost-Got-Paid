@@ -1,0 +1,50 @@
+{
+  "data": {
+    "is_invoice": true,
+    "vendor_name": "Corvane Building Supplies",
+    "invoice_number": "CBS-20917",
+    "purchase_order_number": "PO-8120",
+    "invoice_date": "2026-05-21",
+    "invoice_date_printed": "21 May 2026",
+    "due_date": "2026-06-20",
+    "due_date_printed": "20 June 2026",
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Cement 25kg bags",
+        "quantity": 40,
+        "unit_price": 6.85,
+        "amount": 274.0
+      },
+      {
+        "description": "Sharp sand (tonne bag)",
+        "quantity": 3,
+        "unit_price": 38.5,
+        "amount": 115.5
+      },
+      {
+        "description": "Timber 2x4x3m",
+        "quantity": 24,
+        "unit_price": 7.2,
+        "amount": 172.8
+      }
+    ],
+    "subtotal": 562.3,
+    "tax_total": 112.46,
+    "total": 674.76,
+    "bank_details": "Sort code 60-10-05  Account 99887766",
+    "confidence": {
+      "vendor_name": "high",
+      "invoice_number": "medium",
+      "invoice_date": "high",
+      "due_date": "high",
+      "currency": "high",
+      "subtotal": "high",
+      "tax_total": "high",
+      "total": "high",
+      "bank_details": "high"
+    },
+    "warnings": []
+  },
+  "file_hash": null
+}

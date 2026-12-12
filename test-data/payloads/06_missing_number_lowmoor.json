@@ -1,0 +1,44 @@
+{
+  "data": {
+    "is_invoice": true,
+    "vendor_name": "Lowmoor Catering",
+    "invoice_number": null,
+    "purchase_order_number": null,
+    "invoice_date": "2026-06-09",
+    "invoice_date_printed": "9 June 2026",
+    "due_date": null,
+    "due_date_printed": null,
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Buffet lunch (30 guests)",
+        "quantity": 30,
+        "unit_price": 11.5,
+        "amount": 345.0
+      },
+      {
+        "description": "Delivery",
+        "quantity": 1,
+        "unit_price": 25.0,
+        "amount": 25.0
+      }
+    ],
+    "subtotal": 370.0,
+    "tax_total": 0.0,
+    "total": 370.0,
+    "bank_details": null,
+    "confidence": {
+      "vendor_name": "high",
+      "invoice_number": "high",
+      "invoice_date": "high",
+      "due_date": "high",
+      "currency": "high",
+      "subtotal": "high",
+      "tax_total": "high",
+      "total": "high",
+      "bank_details": "high"
+    },
+    "warnings": []
+  },
+  "file_hash": null
+}

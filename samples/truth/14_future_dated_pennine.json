@@ -1,0 +1,41 @@
+{
+  "is_invoice": true,
+  "vendor_name": "Pennine Haulage Ltd",
+  "invoice_number": "PH-5509",
+  "purchase_order_number": "PO-8300",
+  "invoice_date": "2027-03-03",
+  "invoice_date_printed": "3 March 2027",
+  "due_date": "2027-04-02",
+  "due_date_printed": "2 April 2027",
+  "currency": "GBP",
+  "line_items": [
+    {
+      "description": "Haulage, 6 loads",
+      "quantity": 1,
+      "unit_price": 900.0,
+      "amount": 900.0
+    },
+    {
+      "description": "Fuel surcharge",
+      "quantity": 1,
+      "unit_price": 45.0,
+      "amount": 45.0
+    }
+  ],
+  "subtotal": 945.0,
+  "tax_total": 189.0,
+  "total": 1134.0,
+  "bank_details": "Sort code 77-66-55  Account 34343434",
+  "confidence": {
+    "vendor_name": "high",
+    "invoice_number": "high",
+    "invoice_date": "high",
+    "due_date": "high",
+    "currency": "high",
+    "subtotal": "high",
+    "tax_total": "high",
+    "total": "high",
+    "bank_details": "high"
+  },
+  "warnings": []
+}

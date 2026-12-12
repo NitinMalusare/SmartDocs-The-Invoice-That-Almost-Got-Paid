@@ -1,0 +1,41 @@
+{
+  "is_invoice": true,
+  "vendor_name": "Kessler Bueromoebel GmbH",
+  "invoice_number": "RE-2026-0412",
+  "purchase_order_number": "PO-8005",
+  "invoice_date": "2026-03-25",
+  "invoice_date_printed": "25.03.2026",
+  "due_date": "2026-04-24",
+  "due_date_printed": "24.04.2026",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Office chair Ergo",
+      "quantity": 4,
+      "unit_price": 189.0,
+      "amount": 756.0
+    },
+    {
+      "description": "Desk 160cm",
+      "quantity": 2,
+      "unit_price": 340.5,
+      "amount": 681.0
+    }
+  ],
+  "subtotal": 1437.0,
+  "tax_total": 273.03,
+  "total": 1710.03,
+  "bank_details": "IBAN DE89 3704 0044 0532 0130 00",
+  "confidence": {
+    "vendor_name": "high",
+    "invoice_number": "high",
+    "invoice_date": "high",
+    "due_date": "high",
+    "currency": "high",
+    "subtotal": "high",
+    "tax_total": "high",
+    "total": "high",
+    "bank_details": "high"
+  },
+  "warnings": []
+}

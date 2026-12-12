@@ -1,0 +1,35 @@
+{
+  "is_invoice": true,
+  "vendor_name": "Northgate Office Supplies Ltd",
+  "invoice_number": "INV-00131",
+  "purchase_order_number": "PO-7902",
+  "invoice_date": "2026-04-10",
+  "invoice_date_printed": "10 April 2026",
+  "due_date": "2026-05-10",
+  "due_date_printed": "10 May 2026",
+  "currency": "GBP",
+  "line_items": [
+    {
+      "description": "Printer paper (box)",
+      "quantity": 20,
+      "unit_price": 24.5,
+      "amount": 490.0
+    }
+  ],
+  "subtotal": 490.0,
+  "tax_total": 98.0,
+  "total": 588.0,
+  "bank_details": "IBAN GB82 WEST 1234 5698 7654 32",
+  "confidence": {
+    "vendor_name": "high",
+    "invoice_number": "high",
+    "invoice_date": "high",
+    "due_date": "high",
+    "currency": "high",
+    "subtotal": "high",
+    "tax_total": "high",
+    "total": "high",
+    "bank_details": "high"
+  },
+  "warnings": []
+}

@@ -1,0 +1,215 @@
+# IntelliJ HTTP Client file. Choose the 'local' environment. Start the app first (see smoke.sh header).
+# Each request sends a JSON payload from ./payloads and shows the verdict.
+
+### Health
+GET {{base}}/health
+
+### Config (which extractor is active)
+GET {{base}}/api/config
+
+### validate: 01_clean_northgate
+POST {{base}}/api/validate
+Content-Type: application/json
+
+< ./payloads/01_clean_northgate.json
+
+### validate: 02_ambiguous_dates_brightway
+POST {{base}}/api/validate
+Content-Type: application/json
+
+< ./payloads/02_ambiguous_dates_brightway.json
+
+### validate: 03_duplicate_reissue_northgate
+POST {{base}}/api/validate
+Content-Type: application/json
+
+< ./payloads/03_duplicate_reissue_northgate.json
+
+### validate: 04_wrong_total_halden
+POST {{base}}/api/validate
+Content-Type: application/json
+
+< ./payloads/04_wrong_total_halden.json
+
+### validate: 05_messy_scan_corvane
+POST {{base}}/api/validate
+Content-Type: application/json
+
+< ./payloads/05_messy_scan_corvane.json
+
+### validate: 06_missing_number_lowmoor
+POST {{base}}/api/validate
+Content-Type: application/json
+
+< ./payloads/06_missing_number_lowmoor.json
+
+### validate: 07_bank_change_northgate
+POST {{base}}/api/validate
+Content-Type: application/json
+
+< ./payloads/07_bank_change_northgate.json
+
+### validate: 08_statement_not_invoice
+POST {{base}}/api/validate
+Content-Type: application/json
+
+< ./payloads/08_statement_not_invoice.json
+
+### validate: 09_credit_note_northgate
+POST {{base}}/api/validate
+Content-Type: application/json
+
+< ./payloads/09_credit_note_northgate.json
+
+### validate: 10_prompt_injection_fernlea
+POST {{base}}/api/validate
+Content-Type: application/json
+
+< ./payloads/10_prompt_injection_fernlea.json
+
+### validate: 11_stamp_handwritten_dunmore
+POST {{base}}/api/validate
+Content-Type: application/json
+
+< ./payloads/11_stamp_handwritten_dunmore.json
+
+### validate: 12_euro_format_kessler
+POST {{base}}/api/validate
+Content-Type: application/json
+
+< ./payloads/12_euro_format_kessler.json
+
+### validate: 13_stale_oldham
+POST {{base}}/api/validate
+Content-Type: application/json
+
+< ./payloads/13_stale_oldham.json
+
+### validate: 14_future_dated_pennine
+POST {{base}}/api/validate
+Content-Type: application/json
+
+< ./payloads/14_future_dated_pennine.json
+
+### validate: 15_poor_photo_ashgrove
+POST {{base}}/api/validate
+Content-Type: application/json
+
+< ./payloads/15_poor_photo_ashgrove.json
+
+### validate: 16_delivery_note_ridgeway
+POST {{base}}/api/validate
+Content-Type: application/json
+
+< ./payloads/16_delivery_note_ridgeway.json
+
+### validate: 17_penny_rounding_calder
+POST {{base}}/api/validate
+Content-Type: application/json
+
+< ./payloads/17_penny_rounding_calder.json
+
+### validate: e01_empty_object
+POST {{base}}/api/validate
+Content-Type: application/json
+
+< ./payloads/e01_empty_object.json
+
+### validate: e02_whitespace_only_vendor_and_number
+POST {{base}}/api/validate
+Content-Type: application/json
+
+< ./payloads/e02_whitespace_only_vendor_and_number.json
+
+### validate: e03_amounts_typed_as_text_with_commas
+POST {{base}}/api/validate
+Content-Type: application/json
+
+< ./payloads/e03_amounts_typed_as_text_with_commas.json
+
+### validate: e04_negative_quantity_credit
+POST {{base}}/api/validate
+Content-Type: application/json
+
+< ./payloads/e04_negative_quantity_credit.json
+
+### validate: e05_absurdly_huge_amount_KNOWN_GAP
+POST {{base}}/api/validate
+Content-Type: application/json
+
+< ./payloads/e05_absurdly_huge_amount_KNOWN_GAP.json
+
+### validate: e06_injected_status_keys
+POST {{base}}/api/validate
+Content-Type: application/json
+
+< ./payloads/e06_injected_status_keys.json
+
+### validate: e07_impossible_calendar_date
+POST {{base}}/api/validate
+Content-Type: application/json
+
+< ./payloads/e07_impossible_calendar_date.json
+
+### validate: e08_due_before_invoice
+POST {{base}}/api/validate
+Content-Type: application/json
+
+< ./payloads/e08_due_before_invoice.json
+
+### validate: e09_reader_warning_only
+POST {{base}}/api/validate
+Content-Type: application/json
+
+< ./payloads/e09_reader_warning_only.json
+
+### validate: e10_low_confidence_total
+POST {{base}}/api/validate
+Content-Type: application/json
+
+< ./payloads/e10_low_confidence_total.json
+
+### validate: e11_is_invoice_false
+POST {{base}}/api/validate
+Content-Type: application/json
+
+< ./payloads/e11_is_invoice_false.json
+
+### validate: e12_line_items_null
+POST {{base}}/api/validate
+Content-Type: application/json
+
+< ./payloads/e12_line_items_null.json
+
+### validate: e13_total_with_currency_symbol
+POST {{base}}/api/validate
+Content-Type: application/json
+
+< ./payloads/e13_total_with_currency_symbol.json
+
+### validate: e14_sums_off_by_one_penny_ok
+POST {{base}}/api/validate
+Content-Type: application/json
+
+< ./payloads/e14_sums_off_by_one_penny_ok.json
+
+### validate: e15_sums_off_by_five_pence_flagged
+POST {{base}}/api/validate
+Content-Type: application/json
+
+< ./payloads/e15_sums_off_by_five_pence_flagged.json
+
+### Approve the clean invoice (200)
+POST {{base}}/api/approve
+Content-Type: application/json
+
+< ./approve/01_clean_northgate.json
+
+### Try to approve the duplicate re-issue (409 after the request above)
+POST {{base}}/api/approve
+Content-Type: application/json
+
+< ./approve/03_duplicate_reissue_northgate.json
+
+### Recently approved
+GET {{base}}/api/approved

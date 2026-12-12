@@ -1,0 +1,47 @@
+{
+  "data": {
+    "is_invoice": true,
+    "vendor_name": "Dunmore Plumbing & Heating",
+    "invoice_number": "DPH-1187",
+    "purchase_order_number": null,
+    "invoice_date": "2026-08-06",
+    "invoice_date_printed": "6 August 2026",
+    "due_date": "2026-09-05",
+    "due_date_printed": "5 September 2026",
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Boiler service",
+        "quantity": 1,
+        "unit_price": 140.0,
+        "amount": 140.0
+      },
+      {
+        "description": "Replacement valve",
+        "quantity": 2,
+        "unit_price": 32.5,
+        "amount": 65.0
+      }
+    ],
+    "subtotal": 205.0,
+    "tax_total": 41.0,
+    "total": 246.0,
+    "bank_details": "Sort code 11-22-33  Account 77889900",
+    "confidence": {
+      "vendor_name": "high",
+      "invoice_number": "high",
+      "invoice_date": "high",
+      "due_date": "high",
+      "currency": "high",
+      "subtotal": "high",
+      "tax_total": "high",
+      "total": "high",
+      "bank_details": "high"
+    },
+    "warnings": [
+      "The total has been crossed out and replaced by hand (226.00).",
+      "A PAID stamp is on the page."
+    ]
+  },
+  "file_hash": null
+}

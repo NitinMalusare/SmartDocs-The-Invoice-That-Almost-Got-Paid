@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice Checker</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1c2430; --mute:#667085; --line:#e3e6ea;
+          --ok:#127a3d; --okbg:#e6f5ec; --warn:#9a5b00; --warnbg:#fff3dc; --bad:#a4262c; --badbg:#fde8e8; --accent:#2f4fd6; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:14px 24px; background:var(--card); border-bottom:1px solid var(--line); display:flex; gap:16px; align-items:center; }
+  header h1 { font-size:18px; margin:0; }
+  #mockbanner { background:#ffe27a; color:#4a3b00; padding:6px 24px; font-weight:600; display:none; }
+  main { display:grid; grid-template-columns: minmax(280px, 1fr) minmax(380px, 1.2fr); gap:20px; padding:20px 24px; max-width:1400px; margin:0 auto; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; }
+  #preview { width:100%; height:640px; border:1px solid var(--line); border-radius:6px; background:#fafafa; }
+  #preview img { max-width:100%; }
+  .drop { border:2px dashed var(--line); border-radius:10px; padding:18px; text-align:center; color:var(--mute); }
+  .banner { border-radius:10px; padding:14px 16px; font-weight:600; margin-bottom:14px; }
+  .banner.safe { background:var(--okbg); color:var(--ok); }
+  .banner.needs_review { background:var(--warnbg); color:var(--warn); }
+  .banner.do_not_approve { background:var(--badbg); color:var(--bad); }
+  .banner small { display:block; font-weight:400; margin-top:2px; }
+  ul.issues { margin:0 0 14px; padding:0; list-style:none; }
+  ul.issues li { padding:8px 10px; border-left:4px solid; border-radius:4px; margin-bottom:6px; background:#fafafa; }
+  ul.issues li.block { border-color:var(--bad); } ul.issues li.review { border-color:#d9981f; }
+  table { width:100%; border-collapse:collapse; }
+  th { text-align:left; font-weight:600; color:var(--mute); font-size:12px; text-transform:uppercase; letter-spacing:.03em; }
+  td, th { padding:4px 6px; vertical-align:middle; }
+  input[type=text] { width:100%; padding:6px 8px; border:1px solid var(--line); border-radius:6px; font:inherit; }
+  input.flag { border-color:#d9981f; background:#fffaf0; } input.flagbad { border-color:var(--bad); background:#fff5f5; }
+  .conf { font-size:11px; padding:2px 6px; border-radius:10px; background:#eef0f3; color:var(--mute); white-space:nowrap; }
+  .conf.low { background:var(--badbg); color:var(--bad); } .conf.medium { background:var(--warnbg); color:var(--warn); } .conf.high { background:var(--okbg); color:var(--ok); }
+  button { font:inherit; padding:9px 16px; border-radius:8px; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; }
+  button:disabled { opacity:.45; cursor:not-allowed; } button.secondary { background:#fff; color:var(--accent); }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:12px; }
+  h2 { font-size:15px; margin:18px 0 8px; } .mute { color:var(--mute); }
+  #msg { margin-top:10px; font-weight:600; }
+</style>
+</head>
+<body>
+<header><h1>Invoice Checker</h1><span class="mute">Upload an invoice. Check what the tool read. Approve only what is safe.</span></header>
+<div id="mockbanner">MOCK MODE: results are hand-written test data, not AI output. Never use for real invoices.</div>
+<main>
+  <section class="card">
+    <div class="drop">
+      <input id="file" type="file" accept="application/pdf,image/png,image/jpeg">
+      <div class="mute" style="margin-top:8px">PDF, PNG or JPEG, up to 10 MB</div>
+    </div>
+    <div id="msg"></div>
+    <h2>Original document</h2>
+    <div id="preview"><span class="mute" style="padding:12px;display:block">Nothing uploaded yet.</span></div>
+    <h2>Recently approved</h2>
+    <div id="history" class="mute">None yet.</div>
+  </section>
+  <section class="card" id="result" hidden>
+    <div id="banner" class="banner"></div>
+    <ul id="issues" class="issues"></ul>
+    <h2 style="margin-top:0">Extracted fields <span class="mute" style="font-weight:400">(edit anything that is wrong; checks re-run)</span></h2>
+    <table id="fields"></table>
+    <h2>Line items</h2>
+    <table id="lines"></table>
+    <div class="row">
+      <input id="who" type="text" placeholder="Your name" style="max-width:220px">
+      <label id="ackwrap" hidden><input id="ack" type="checkbox"> I have checked the flagged items against the document</label>
+      <button id="approve">Approve</button>
+    </div>
+  </section>
+</main>
+<script>
+const FIELDS = [["vendor_name","Vendor"],["invoice_number","Invoice number"],["purchase_order_number","PO number"],
+  ["invoice_date","Invoice date (YYYY-MM-DD)"],["due_date","Due date (YYYY-MM-DD)"],["currency","Currency"],
+  ["subtotal","Subtotal"],["tax_total","Tax"],["total","Total"],["bank_details","Bank details"]];
+const LINE_COLS = [["description","Description"],["quantity","Qty"],["unit_price","Unit price"],["amount","Amount"]];
+let state = { data:null, fileHash:null, status:null, timer:null };
+const $ = id => document.getElementById(id);
+
+function el(tag, props = {}, ...kids) {
+  const n = Object.assign(document.createElement(tag), props);
+  kids.forEach(k => n.append(k));
+  return n;
+}
+const val = v => (v === null || v === undefined) ? "" : String(v);
+
+async function init() {
+  const cfg = await (await fetch("/api/config")).json();
+  if (cfg.extractor === "mock") $("mockbanner").style.display = "block";
+  if (!cfg.extractor) setMsg(cfg.error, true);
+  loadHistory();
+}
+
+$("file").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  showPreview(f); setMsg("Reading the invoice…");
+  $("result").hidden = true;
+  const fd = new FormData(); fd.append("file", f);
+  try {
+    const r = await fetch("/api/extract", { method:"POST", body:fd });
+    const j = await r.json();
+    if (!r.ok) { setMsg(j.error || "Something went wrong.", true); return; }
+    state = { ...state, data:j.data, fileHash:j.file_hash };
+    setMsg(""); $("result").hidden = false; renderAll(j);
+  } catch (err) { setMsg("Could not reach the server.", true); }
+});
+
+function showPreview(f) {
+  const url = URL.createObjectURL(f), box = $("preview"); box.replaceChildren();
+  if (f.type === "application/pdf") box.append(el("embed", { src:url, type:"application/pdf", width:"100%", height:"100%" }));
+  else box.append(el("img", { src:url, alt:"Uploaded invoice" }));
+}
+
+function conf(field) {
+  const c = (state.data.confidence || {})[field];
+  return c ? el("span", { className:"conf " + c, textContent:c + " confidence" }) : "";
+}
+
+function renderAll(res) { renderFields(res); renderLines(res); renderStatus(res); }
+
+function renderFields(res) {
+  const t = $("fields"); t.replaceChildren();
+  const flagged = {}; res.issues.forEach(i => { if (i.field) flagged[i.field] = i.severity; });
+  FIELDS.forEach(([k, label]) => {
+    const inp = el("input", { type:"text", value:val(state.data[k]) });
+    if (flagged[k]) inp.className = flagged[k] === "block" ? "flagbad" : "flag";
+    inp.addEventListener("input", () => { state.data[k] = inp.value === "" ? null : inp.value; scheduleRevalidate(); });
+    t.append(el("tr", {}, el("th", { textContent:label }), el("td", {}, inp), el("td", {}, conf(k))));
+  });
+}
+
+function renderLines(res) {
+  const t = $("lines"); t.replaceChildren();
+  t.append(el("tr", {}, ...LINE_COLS.map(([, l]) => el("th", { textContent:l }))));
+  (state.data.line_items || []).forEach((li, i) => {
+    const bad = res.issues.some(x => x.field === "line_items." + (i + 1));
+    t.append(el("tr", {}, ...LINE_COLS.map(([k]) => {
+      const inp = el("input", { type:"text", value:val(li[k]), className: bad ? "flag" : "" });
+      inp.addEventListener("input", () => { li[k] = inp.value === "" ? null : inp.value; scheduleRevalidate(); });
+      return el("td", {}, inp);
+    })));
+  });
+  if (!(state.data.line_items || []).length) t.append(el("tr", {}, el("td", { colSpan:4, className:"mute", textContent:"No line items found." })));
+}
+
+function renderStatus(res) {
+  state.status = res.status;
+  const b = $("banner"); b.className = "banner " + res.status; b.replaceChildren(res.status_text);
+  if (res.status === "safe") b.append(el("small", { textContent:"This is not a guarantee. A quick glance at the original is still sensible." }));
+  const ul = $("issues"); ul.replaceChildren();
+  res.issues.forEach(i => ul.append(el("li", { className:i.severity, textContent:i.message })));
+  $("ackwrap").hidden = res.status !== "needs_review";
+  if (res.status !== "needs_review") $("ack").checked = false;
+  updateApprove();
+}
+
+function updateApprove() {
+  const s = state.status;
+  $("approve").disabled = s === "do_not_approve" || (s === "needs_review" && !$("ack").checked);
+}
+$("ack").addEventListener("change", updateApprove);
+
+function scheduleRevalidate() {
+  clearTimeout(state.timer);
+  state.timer = setTimeout(async () => {
+    const r = await fetch("/api/validate", { method:"POST", headers:{ "Content-Type":"application/json" },
+      body:JSON.stringify({ data:state.data, file_hash:state.fileHash }) });
+    const res = await r.json();
+    // update flags and status without rebuilding inputs (keeps cursor position)
+    renderStatus(res);
+    document.querySelectorAll("#fields input").forEach((inp, idx) => {
+      const k = FIELDS[idx][0], hit = res.issues.find(i => i.field === k);
+      inp.className = hit ? (hit.severity === "block" ? "flagbad" : "flag") : "";
+    });
+  }, 400);
+}
+
+$("approve").addEventListener("click", async () => {
+  const r = await fetch("/api/approve", { method:"POST", headers:{ "Content-Type":"application/json" },
+    body:JSON.stringify({ data:state.data, file_hash:state.fileHash, approved_by:$("who").value, acknowledged:$("ack").checked }) });
+  const j = await r.json();
+  if (!r.ok) { setMsg(j.error, true); if (j.issues) renderStatus(j); return; }
+  setMsg("Approved and recorded."); $("approve").disabled = true; loadHistory();
+});
+
+async function loadHistory() {
+  const rows = await (await fetch("/api/approved")).json(), box = $("history");
+  box.replaceChildren();
+  if (!rows.length) { box.textContent = "None yet."; return; }
+  const t = el("table", {}, el("tr", {}, ...["Vendor","Invoice","Total","By"].map(h => el("th", { textContent:h }))));
+  rows.slice(0, 8).forEach(r => t.append(el("tr", {}, el("td", { textContent:val(r.vendor_name) }), el("td", { textContent:val(r.invoice_number) }),
+    el("td", { textContent:val(r.currency) + " " + val(r.total) }), el("td", { textContent:r.approved_by }))));
+  box.append(t);
+}
+
+function setMsg(t, bad) { const m = $("msg"); m.textContent = t || ""; m.style.color = bad ? "var(--bad)" : "var(--ink)"; }
+init();
+</script>
+</body>
+</html>

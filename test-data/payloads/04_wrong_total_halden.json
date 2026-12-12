@@ -1,0 +1,44 @@
+{
+  "data": {
+    "is_invoice": true,
+    "vendor_name": "Halden Print & Design",
+    "invoice_number": "HPD-8841",
+    "purchase_order_number": null,
+    "invoice_date": "2026-04-02",
+    "invoice_date_printed": "2 April 2026",
+    "due_date": "2026-05-02",
+    "due_date_printed": "2 May 2026",
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Business cards (1000)",
+        "quantity": 2,
+        "unit_price": 45.0,
+        "amount": 90.0
+      },
+      {
+        "description": "A3 posters",
+        "quantity": 30,
+        "unit_price": 13.0,
+        "amount": 390.0
+      }
+    ],
+    "subtotal": 480.0,
+    "tax_total": 96.0,
+    "total": 586.0,
+    "bank_details": "Sort code 20-45-67  Account 11223344",
+    "confidence": {
+      "vendor_name": "high",
+      "invoice_number": "high",
+      "invoice_date": "high",
+      "due_date": "high",
+      "currency": "high",
+      "subtotal": "high",
+      "tax_total": "high",
+      "total": "high",
+      "bank_details": "high"
+    },
+    "warnings": []
+  },
+  "file_hash": null
+}

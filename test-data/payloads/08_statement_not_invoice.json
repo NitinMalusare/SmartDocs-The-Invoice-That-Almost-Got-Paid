@@ -1,0 +1,31 @@
+{
+  "data": {
+    "is_invoice": false,
+    "vendor_name": "Northgate Office Supplies Ltd",
+    "invoice_number": null,
+    "purchase_order_number": null,
+    "invoice_date": "2026-04-30",
+    "invoice_date_printed": "30 April 2026",
+    "due_date": null,
+    "due_date_printed": null,
+    "currency": "GBP",
+    "line_items": [],
+    "subtotal": null,
+    "tax_total": null,
+    "total": 1221.36,
+    "bank_details": "IBAN GB29 NWBK 6016 1331 9268 19",
+    "confidence": {
+      "vendor_name": "high",
+      "invoice_number": "high",
+      "invoice_date": "high",
+      "due_date": "high",
+      "currency": "high",
+      "subtotal": "high",
+      "tax_total": "high",
+      "total": "high",
+      "bank_details": "high"
+    },
+    "warnings": []
+  },
+  "file_hash": null
+}

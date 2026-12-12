@@ -1,0 +1,230 @@
+{
+  "name": "record_invoice",
+  "description": "Record exactly what is printed on the document.",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "is_invoice": {
+        "type": "boolean",
+        "description": "False for statements, delivery notes, quotes, receipts, or anything that is not a supplier invoice or credit note."
+      },
+      "vendor_name": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "invoice_number": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "purchase_order_number": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "invoice_date": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "ISO YYYY-MM-DD. If the printed date is ambiguous (e.g. 03/04/2026) give your best reading and set the low confidence."
+      },
+      "invoice_date_printed": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The date exactly as printed."
+      },
+      "due_date": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "due_date_printed": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "currency": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "ISO code such as GBP, USD, EUR, INR; null if not shown."
+      },
+      "line_items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "description": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "quantity": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "unit_price": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "amount": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "description",
+            "quantity",
+            "unit_price",
+            "amount"
+          ]
+        }
+      },
+      "subtotal": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "tax_total": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "total": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "The final amount payable, as printed. Negative for credit notes."
+      },
+      "bank_details": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Bank account / IBAN / sort code text exactly as printed, if any."
+      },
+      "confidence": {
+        "type": "object",
+        "description": "How sure you are of each field's value given legibility.",
+        "properties": {
+          "vendor_name": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "invoice_number": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "invoice_date": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "due_date": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "subtotal": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "tax_total": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "total": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "bank_details": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          }
+        }
+      },
+      "warnings": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Problems with the document itself: illegible areas, handwritten edits, stamps such as PAID, multiple invoices in one file, cut-off pages."
+      }
+    },
+    "required": [
+      "is_invoice",
+      "vendor_name",
+      "invoice_number",
+      "invoice_date",
+      "invoice_date_printed",
+      "due_date",
+      "due_date_printed",
+      "currency",
+      "line_items",
+      "subtotal",
+      "tax_total",
+      "total",
+      "bank_details",
+      "confidence",
+      "warnings"
+    ]
+  }
+}

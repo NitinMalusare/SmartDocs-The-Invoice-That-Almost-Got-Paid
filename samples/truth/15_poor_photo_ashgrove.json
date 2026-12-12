@@ -1,0 +1,41 @@
+{
+  "is_invoice": true,
+  "vendor_name": "Ashgrove Joinery",
+  "invoice_number": "AJ-4410",
+  "purchase_order_number": "PO-8350",
+  "invoice_date": "2026-07-08",
+  "invoice_date_printed": "8 July 2026",
+  "due_date": "2026-08-07",
+  "due_date_printed": "7 August 2026",
+  "currency": "GBP",
+  "line_items": [
+    {
+      "description": "Door lining set",
+      "quantity": 3,
+      "unit_price": 96.0,
+      "amount": 288.0
+    },
+    {
+      "description": "Skirting board (per m)",
+      "quantity": 40,
+      "unit_price": 2.75,
+      "amount": 110.0
+    }
+  ],
+  "subtotal": 398.0,
+  "tax_total": 79.6,
+  "total": 477.6,
+  "bank_details": "Sort code 66-55-44  Account 56565656",
+  "confidence": {
+    "vendor_name": "high",
+    "invoice_number": "medium",
+    "invoice_date": "high",
+    "due_date": "high",
+    "currency": "high",
+    "subtotal": "high",
+    "tax_total": "high",
+    "total": "medium",
+    "bank_details": "low"
+  },
+  "warnings": []
+}

@@ -1,0 +1,38 @@
+{
+  "data": {
+    "is_invoice": true,
+    "vendor_name": "Northgate Office Supplies Ltd",
+    "invoice_number": "CN-0007",
+    "purchase_order_number": "PO-7781",
+    "invoice_date": "2026-04-20",
+    "invoice_date_printed": "20 April 2026",
+    "due_date": null,
+    "due_date_printed": null,
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Returned toner cartridge",
+        "quantity": 1,
+        "unit_price": -61.25,
+        "amount": -61.25
+      }
+    ],
+    "subtotal": -61.25,
+    "tax_total": -12.25,
+    "total": -73.5,
+    "bank_details": "IBAN GB29 NWBK 6016 1331 9268 19",
+    "confidence": {
+      "vendor_name": "high",
+      "invoice_number": "high",
+      "invoice_date": "high",
+      "due_date": "high",
+      "currency": "high",
+      "subtotal": "high",
+      "tax_total": "high",
+      "total": "high",
+      "bank_details": "high"
+    },
+    "warnings": []
+  },
+  "file_hash": null
+}
