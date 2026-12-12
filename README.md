@@ -134,5 +134,21 @@ The application is deployed and publicly accessible at:
 
 ### How It Was Deployed
 
+1. **Container & Port Configuration:** Built via `Dockerfile` and bound to Render's runtime `PORT` (`server.port=${PORT:8080}`), with JVM memory flags tuned for Render's Free tier container limits.
+2. **Environment Configuration:** Secrets and model/extractor settings are injected through Render's **Environment** dashboard variables (never hardcoded or committed to Git), while `.env.example` documents required keys locally.
+3. **GitHub & Render Release:** Pushed changes to `main` and deployed via Render Web Service (`smartdocs-the-invoice-that-almost-got.onrender.com`).
 
+### Verified Live Test Cases (`samples/truth`)
+
+The deployed app was tested live against sample documents from `samples/truth` and `samples/ResponseScreenshot`:
+
+| Sample / Scenario | Outcome on Render | Observed Behavior & Checks |
+| :--- | :--- | :--- |
+| `01_clean_northgate.pdf` | **All automatic checks passed** (`Approved and recorded.`) | Extracts `Northgate Office Supplies Ltd`, `INV-00123`, `PO-7781`, dates, `GBP` `633.36`, line items, and bank details (`IBAN GB29 NWBK 6016 1331 9268`), then records approval in **Recently approved**. |
+| `03_duplicate_reissue_northgate.pdf` | **Do not approve** (blocked) | Flags duplicate vendor and invoice number already approved (`2026-12-12` by `Malusare`) as a possible double payment; **Approve** remains disabled. |
+| `06_missing_number_lowmoor.pdf` | **Needs a human look** | Flags `'invoice_number' was not found on the document` for `Lowmoor Catering` (`GBP 370`), requiring human review/confirmation before approval. |
+| `08_statement_not_invoice.pdf` | **Do not approve** (blocked) | Detects that the document is an account statement (`Northgate Office Supplies Ltd`, `GBP 1221.36`) rather than an invoice and blocks approval. |
+| `15_poor_photo_ashgrove.jpg` | **Needs a human look** | Extracts `Ashgrove Joinery` (`AJ-4410`, `PO-8350`, `GBP 477.6`) and flags a reader note (`Coffee ring stain visible on lower right portion of the document`), requiring human verification before approval. |
+
+> **Note:** On Render's Free tier, the service may spin down during periods of inactivity and take ~30–60 seconds to wake on the first request.
 ## Demo: see the video link in my submission form
